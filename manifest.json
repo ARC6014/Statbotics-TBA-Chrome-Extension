@@ -1,5 +1,5 @@
 {
-  "name": "Arcbotics - Statbotics and Peekorobo Inside TBA (The Blue Alliance)",
+  "name": "Arcbotics: Statbotics & Peekorobo for TBA",
   "description": "Arcbotics brings statistics from Statbotics or Peekorobo into TBA (The Blue Alliance). Developed by Yusuf Ege Doğan of ARC#6014",
   "version": "1.2",
   "manifest_version": 3,
@@ -30,7 +30,8 @@
     }
   ],
   "background": {
-    "service_worker": "background.js"
+    "service_worker": "background.js",
+    "scripts": ["background.js"]
   },
   "permissions": [
     "storage"
@@ -46,5 +47,14 @@
     "32": "Arcbotics Logo.png",
     "48": "Arcbotics Logo.png",
     "128": "Arcbotics Logo.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "ThisIsFakeID@example.com",
+      "data_collection_permissions": {
+        "required": ["none"],
+        "optional": []
+      }
+    }
   }
 }
