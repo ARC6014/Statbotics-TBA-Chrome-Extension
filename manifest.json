@@ -1,36 +1,52 @@
 {
-
-  "name": "Arcbotics - Statbotics Inside TBA (The Blue Alliance)",
-
-  "description": "This extension brings scouting statistics from Statbotics into TBA (The Blue Alliance). Developed by Yusuf Ege Doğan of ARC#6014",
-  "version": "0.3",
-
+  "name": "Arcbotics: Statbotics & Peekorobo for TBA",
+  "description": "Arcbotics brings statistics from Statbotics or Peekorobo into TBA (The Blue Alliance). Developed by Yusuf Ege Doğan of ARC#6014",
+  "version": "1.2",
   "manifest_version": 3,
   "action": {
     "default_popup": "home.html"
   },
   "content_scripts": [
     {
-      "matches": ["https://www.thebluealliance.com/team/*"],
+      "matches": [
+        "https://www.thebluealliance.com/team/*",
+        "https://beta.thebluealliance.com/team/*"
+      ],
       "js": ["data.js"]
     },
     {
-      "matches": ["https://www.thebluealliance.com/event/*"],
+      "matches": [
+        "https://www.thebluealliance.com/event/*",
+        "https://beta.thebluealliance.com/event/*"
+      ],
       "js": ["data.js"]
     },
     {
-      "matches": ["https://www.thebluealliance.com/match/*"],
+      "matches": [
+        "https://www.thebluealliance.com/match/*",
+        "https://beta.thebluealliance.com/match/*"
+      ],
       "js": ["data.js"]
     }
   ],
+  "background": {
+    "service_worker": "background.js",
+    "scripts": ["background.js"]
+  },
   "permissions": [
     "storage"
   ],
+  "host_permissions": [
+    "https://api.statbotics.io/*",
+    "https://peekorobo-db-bec52087b7e6.herokuapp.com/*",
+    "https://www.thebluealliance.com/*",
+    "https://beta.thebluealliance.com/*"
+  ],
   "icons": {
-    "16": "arcbotics_logo.png",
-    "32": "arcbotics_logo.png",
-    "48": "arcbotics_logo.png",
-    "128": "arcbotics_logo.png"
+    "16": "Arcbotics Logo.png",
+    "32": "Arcbotics Logo.png",
+    "48": "Arcbotics Logo.png",
+    "128": "Arcbotics Logo.png"
   },
   "browser_specific_settings": {
     "gecko": {
